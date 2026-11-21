@@ -47,7 +47,7 @@ export default function LectureThumbnail({
         sizes={sizes}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        fetchPriority={priority ? 'high' : 'low'}
+        {...{ fetchpriority: priority ? 'high' : 'low' }}
         referrerPolicy="no-referrer"
         crossOrigin="anonymous"
         onError={() => setHasError(true)}
@@ -86,7 +86,7 @@ export default function LectureThumbnail({
       sizes={sizes}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      fetchPriority={priority ? 'high' : 'low'}
+      {...{ fetchpriority: priority ? 'high' : 'low' }}
       referrerPolicy="no-referrer"
       crossOrigin="anonymous"
       onError={() => {

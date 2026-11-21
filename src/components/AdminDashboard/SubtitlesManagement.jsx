@@ -1223,8 +1223,8 @@ export default function SubtitlesManagement({
 
                       <p className="text-[10px] text-white/50 leading-relaxed bg-black/20 p-2 rounded-xl border border-white/5">
                         {isArabic
-                          ? '💡 نصيحة: في حال ظهور رسالة ضغط مؤقت (High Demand) على نموذج معين كـ Gemini 3.8 Flash، يقوم وضع التبديل الذكي تلقائياً بنقل الطلب خلال ثوانٍ إلى Gemini 3.5 Flash-Lite أو Gemini 2.5 Flash دون انقطاع.'
-                          : '💡 Tip: Smart Auto Cascade automatically fails over in seconds to Gemini 3.5 Flash-Lite or Gemini 2.5 Flash if a flagship model experiences temporary demand spikes.'}
+                          ? '💡 نصيحة: في حال ظهور رسالة ضغط مؤقت (High Demand) على نموذج معين كـ Gemini 2.5 Flash، يقوم وضع التبديل الذكي تلقائياً بنقل الطلب خلال ثوانٍ إلى Gemini 2.5 Flash-Lite أو Gemini 2.0 Flash دون انقطاع.'
+                          : '💡 Tip: Smart Auto Cascade automatically fails over in seconds to Gemini 2.5 Flash-Lite or Gemini 2.0 Flash if a flagship model experiences temporary demand spikes.'}
                       </p>
                     </div>
                   </div>
@@ -1242,7 +1242,7 @@ export default function SubtitlesManagement({
                     onChange={(e) => setSelectedEngine(e.target.value)}
                     className="w-full bg-slate-900 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none"
                   >
-                    <option value="gemini-flash">Google Gemini 3.8 Flash (الموصى به - الأحدث والأعلى دقة)</option>
+                    <option value="gemini-flash">Google Gemini 2.5 Flash (الموصى به - الأحدث والأعلى دقة)</option>
                     <option value="whisper-api">OpenAI Whisper API</option>
                     <option value="deepgram">Deepgram Nova-2</option>
                   </select>

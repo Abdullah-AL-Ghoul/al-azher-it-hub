@@ -188,7 +188,7 @@ export async function callSingleModel(apiKey, model, promptText = 'Respond with:
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
-    const url = `${BASE_URL}/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+    const url = `${BASE_URL}/${model}:generateContent`
     const payload = {
       contents: [{ role: 'user', parts: [{ text: promptText }] }],
       generationConfig: { maxOutputTokens: 20, temperature: 0.1 },
@@ -196,7 +196,10 @@ export async function callSingleModel(apiKey, model, promptText = 'Respond with:
 
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
       body: JSON.stringify(payload),
       signal: controller.signal,
     })
@@ -336,7 +339,7 @@ async function callGeminiGenerateContent(apiKey, contents, generationConfig = {}
     const timer = setTimeout(() => controller.abort(), timeoutMs)
 
     try {
-      const url = `${BASE_URL}/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+      const url = `${BASE_URL}/${model}:generateContent`
       const payload = {
         contents,
         generationConfig: {
@@ -347,7 +350,10 @@ async function callGeminiGenerateContent(apiKey, contents, generationConfig = {}
 
       const res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
         body: JSON.stringify(payload),
         signal: controller.signal,
       })
@@ -515,7 +521,7 @@ export async function transcribeAudioWithGemini(audioFile, options = {}) {
   options.onProgress?.({ step: 2, label: 'تجهيز الملف الصوتي وترميزه لمعالجة الذكاء الاصطناعي...', pct: 25 })
   const { base64, mimeType } = await fileToBase64(audioFile)
 
-  options.onProgress?.({ step: 3, label: 'إرسال الصوت إلى Google Gemini 3.8 Flash واستخراج المقاطع والـ Timestamps...', pct: 55 })
+  options.onProgress?.({ step: 3, label: 'إرسال الصوت إلى Google Gemini 2.5 Flash واستخراج المقاطع والـ Timestamps...', pct: 55 })
 
   const prompt = `You are an expert Automatic Speech Recognition (ASR) system specialized in academic Computer Science, AI, and Software Engineering lectures.
 Listen carefully to the provided audio file and transcribe the lecture into synchronized subtitle cues.

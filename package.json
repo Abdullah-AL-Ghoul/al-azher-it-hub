@@ -17,10 +17,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
-    "fonts:download": "node scripts/download-fonts.cjs",
-    "og:generate": "node scripts/generate-og.cjs",
-    "sitemap:generate": "node scripts/generate-sitemap.cjs",
-    "security-scan": "npm audit && npm run audit-ci",
+    "security-scan": "npm audit --omit=dev",
     "security-check": "npm audit --audit-level=moderate"
   },
   "dependencies": {
@@ -52,8 +49,6 @@
     "jsdom": "^23.0.0",
     "postcss": "^8.4.40",
     "prettier": "^3.2.1",
-    "satori": "^0.33.4",
-    "sharp": "^0.35.4",
     "tailwindcss": "^3.4.1",
     "vite": "^7.3.6",
     "vitest": "^3.2.6"
@@ -92,7 +87,7 @@
   "homepage": "https://al-azher-it-hub.vercel.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/abdullahalghoul/al-azher-it-hub.git",
+    "url": "https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub.git",
     "directory": "."
   },
   "keywords": [
@@ -107,7 +102,7 @@
     "framer-motion"
   ],
   "bugs": {
-    "url": "https://github.com/abdullahalghoul/al-azher-it-hub/issues",
+    "url": "https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub/issues",
     "email": "abdallhalghoul200@gmail.com"
   },
   "license": "MIT",
@@ -126,6 +121,6 @@
   ],
   "support": {
     "email": "abdallhalghoul200@gmail.com",
-    "issues": "https://github.com/abdullahalghoul/al-azher-it-hub/issues"
+    "issues": "https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub/issues"
   }
 }

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
 import { getUserStorageKey } from '../utils/userStorage'
+import { sanitizeUrl } from '../utils/sanitize'
 import PageHero from '../components/shared/PageHero'
 import { 
   FiAward, 
@@ -431,9 +432,9 @@ export default function GraduationShowcase() {
                     </button>
                     {proj.githubUrl && (
                       <a
-                        href={proj.githubUrl}
+                        href={sanitizeUrl(proj.githubUrl)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="p-2 rounded-xl glass hover:bg-black/10 dark:hover:bg-white/20 text-slate-600 dark:text-white/80 transition"
                         title={isArabic ? 'مستودع GitHub' : 'GitHub Repo'}
                       >
@@ -442,9 +443,9 @@ export default function GraduationShowcase() {
                     )}
                     {proj.demoUrl && (
                       <a
-                        href={proj.demoUrl}
+                        href={sanitizeUrl(proj.demoUrl)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="p-2 rounded-xl glass hover:bg-black/10 dark:hover:bg-white/20 text-royal-500 transition"
                         title={isArabic ? 'معاينة حية للمشروع' : 'Live Demo'}
                       >
@@ -528,9 +529,9 @@ export default function GraduationShowcase() {
                 <div className="flex items-center gap-3 pt-4 border-t border-black/5 dark:border-white/10">
                   {selectedProject.demoUrl && (
                     <a
-                      href={selectedProject.demoUrl}
+                      href={sanitizeUrl(selectedProject.demoUrl)}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="flex-1 py-3 px-4 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-bold text-sm text-center transition flex items-center justify-center gap-2"
                     >
                       <FiExternalLink size={16} />
@@ -539,9 +540,9 @@ export default function GraduationShowcase() {
                   )}
                   {selectedProject.githubUrl && (
                     <a
-                      href={selectedProject.githubUrl}
+                      href={sanitizeUrl(selectedProject.githubUrl)}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="py-3 px-5 rounded-xl glass hover:bg-black/10 dark:hover:bg-white/20 text-ink font-bold text-sm transition flex items-center gap-2"
                     >
                       <FiGithub size={16} />

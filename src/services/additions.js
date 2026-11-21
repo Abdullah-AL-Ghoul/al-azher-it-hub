@@ -21,7 +21,7 @@ export async function saveAdditions(data) {
     descriptionAr: row.descriptionAr || '',
     descriptionEn: row.descriptionEn || '',
     // NOTE: subjectAr/subjectEn are not persisted — the `additions` table has no such
-    // columns yet. Requires an approved DB migration (see AL_AZHAR_IT_HUB_IMPROVEMENT_ROADMAP.md).
+    // columns yet and requires an approved DB migration first.
     url: row.url || '',
     createdAt: row.createdAt || new Date().toISOString(),
   }))

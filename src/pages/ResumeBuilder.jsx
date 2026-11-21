@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
 import { getUserStorageKey } from '../utils/userStorage'
+import { sanitizeUrl } from '../utils/sanitize'
 import PageHero from '../components/shared/PageHero'
 import {
   FiPrinter,
@@ -354,12 +355,12 @@ export default function ResumeBuilder() {
                   {resumeData.phone && <span>• {resumeData.phone}</span>}
                   {resumeData.email && <span>• {resumeData.email}</span>}
                   {resumeData.github && (
-                    <a href={resumeData.github} target="_blank" rel="noreferrer" className="text-blue-700 underline">
+                    <a href={sanitizeUrl(resumeData.github)} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
                       • GitHub
                     </a>
                   )}
                   {resumeData.portfolio && (
-                    <a href={resumeData.portfolio} target="_blank" rel="noreferrer" className="text-blue-700 underline">
+                    <a href={sanitizeUrl(resumeData.portfolio)} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
                       • Portfolio
                     </a>
                   )}
