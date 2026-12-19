@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Home Page Quick Academic Widget E2E Suite', () => {
   test('displays quick academic progress, saved GPA and shortcuts on Home', async ({ page }) => {
@@ -21,30 +22,10 @@ test.describe('Home Page Quick Academic Widget E2E Suite', () => {
     })
 
     // Mock student session and curriculum progress
-    await page.addInitScript(() => {
-      sessionStorage.setItem('al_azher_lang', 'ar')
-      sessionStorage.setItem(
-        'al_azher_session',
-        JSON.stringify({
-          studentId: '20241001',
-          name: 'عبدالله طارق',
-          role: 'student',
-        })
-      )
-      // Save 3 passed courses in curriculum
-      localStorage.setItem('al_azher_curriculum_progress', JSON.stringify({
-        'it101': 'passed',
-        'it102': 'passed',
-        'it201': 'passed',
-      }))
-      // Save GPA
-      localStorage.setItem('al_azher_saved_gpa_calc', JSON.stringify([
-        { id: '1', name: 'برمجة الحاسوب (1)', hours: 3, grade: 88, letter: 'A' },
-        { id: '2', name: 'تراكيب البيانات', hours: 3, grade: 82, letter: 'B+' },
-      ]))
-    })
+    await mockStudentSession(page)
 
     await page.goto('/home')
+    await logBrowserState(page, 'home')
 
     // Welcome title should greet student
     const welcomeTitle = page.locator('text=مرحباً بك، عبدالله طارق!')

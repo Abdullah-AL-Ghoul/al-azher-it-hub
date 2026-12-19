@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Sources & Past Exams Archive Suite', () => {
   test('navigates to sources, tests tabs, exam filtering, and preview modal', async ({ page }) => {
@@ -62,20 +63,11 @@ test.describe('Sources & Past Exams Archive Suite', () => {
     })
 
     // Set logged-in student mock session
-    await page.addInitScript(() => {
-      sessionStorage.setItem('al_azher_lang', 'ar')
-      sessionStorage.setItem(
-        'al_azher_session',
-        JSON.stringify({
-          studentId: '20241001',
-          name: 'عبدالله طارق',
-          role: 'student',
-        })
-      )
-    })
+    await mockStudentSession(page)
 
     // Visit /sources
     await page.goto('/sources')
+    await logBrowserState(page, 'sources')
 
     // 1. Verify Page Title
     await expect(page.locator('h1')).toBeVisible({ timeout: 20000 })

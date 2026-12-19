@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test('clicking a lecture navigates to /lecture/:id and displays full 16:9 player', async ({ page }) => {
   test.setTimeout(60000)
@@ -43,21 +44,12 @@ test('clicking a lecture navigates to /lecture/:id and displays full 16:9 player
     })
   })
 
-  // Set logged-in student mock session so protected routes allow entry
-  await page.addInitScript(() => {
-    sessionStorage.setItem('al_azher_lang', 'ar')
-    sessionStorage.setItem(
-      'al_azher_session',
-      JSON.stringify({
-        studentId: '20241001',
-        name: 'عبدالله طارق',
-        role: 'student',
-      })
-    )
-  })
+  // Restore a deterministic student profile through the mocked session RPC
+  await mockStudentSession(page)
 
   // 1. Visit Lectures list page
   await page.goto('/lectures')
+  await logBrowserState(page, 'lectures')
   await expect(page.locator('text=المحاضرة الأولى: نظم قواعد بيانات')).toBeVisible()
 
   // 2. Click the lecture card thumbnail or play button

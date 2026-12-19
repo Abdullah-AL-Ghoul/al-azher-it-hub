@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Course Roadmap & Academic Profile Synchronization E2E', () => {
   test.setTimeout(60000)
@@ -20,17 +21,7 @@ test.describe('Course Roadmap & Academic Profile Synchronization E2E', () => {
     })
 
     // Mock session
-    await page.addInitScript(() => {
-      sessionStorage.setItem('al_azher_lang', 'ar')
-      sessionStorage.setItem(
-        'al_azher_session',
-        JSON.stringify({
-          studentId: '20241001',
-          name: 'عبدالله طارق',
-          role: 'student',
-        })
-      )
-    })
+    await mockStudentSession(page)
 
     await page.goto('/roadmap')
 
@@ -78,30 +69,10 @@ test.describe('Course Roadmap & Academic Profile Synchronization E2E', () => {
     })
 
     // Mock session and pre-fill curriculum progress & saved GPA
-    await page.addInitScript(() => {
-      sessionStorage.setItem('al_azher_lang', 'ar')
-      sessionStorage.setItem(
-        'al_azher_session',
-        JSON.stringify({
-          studentId: '20241001',
-          name: 'عبدالله طارق',
-          role: 'student',
-          major: 'Software Engineering',
-        })
-      )
-      // Save 2 passed courses in curriculum progress
-      localStorage.setItem('al_azher_curriculum_progress', JSON.stringify({
-        'it101': 'passed',
-        'it102': 'passed',
-      }))
-      // Save calculation in GPA calculator
-      localStorage.setItem('al_azher_saved_gpa_calc', JSON.stringify([
-        { id: '1', name: 'برمجة الحاسوب (1)', hours: 3, grade: 92, letter: 'A+' },
-        { id: '2', name: 'تراكيب البيانات', hours: 3, grade: 86, letter: 'A' },
-      ]))
-    })
+    await mockStudentSession(page, { major: 'Software Engineering' })
 
     await page.goto('/profile')
+    await logBrowserState(page, 'profile')
 
     // Academic progress card should be displayed
     const academicHeader = page.locator('text=السجل الأكاديمي والتقدم التخصصي')

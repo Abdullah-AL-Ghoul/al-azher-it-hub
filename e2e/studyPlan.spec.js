@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Study Plan & Academic GPA Calculator E2E Suite', () => {
   test('navigates to study plan and tests curriculum tracker & GPA calculator', async ({ page }) => {
@@ -21,20 +22,11 @@ test.describe('Study Plan & Academic GPA Calculator E2E Suite', () => {
     })
 
     // Set logged-in student mock session so protected routes allow entry
-    await page.addInitScript(() => {
-      sessionStorage.setItem('al_azher_lang', 'ar')
-      sessionStorage.setItem(
-        'al_azher_session',
-        JSON.stringify({
-          studentId: '20241001',
-          name: 'عبدالله طارق',
-          role: 'student',
-        })
-      )
-    })
+    await mockStudentSession(page)
 
     // Visit study-plan directly
     await page.goto('/study-plan')
+    await logBrowserState(page, 'study-plan')
 
     // Tab 1: Curriculum Tracker should be active by default
     const trackerTab = page.getByRole('button', { name: /مسار الخطة التخصصية|Curriculum Tracker/i })
