@@ -122,6 +122,13 @@ npm run check
 - اختبارات المتصفح موجودة في `e2e/` وتستخدم نسخة Vite Preview، ويضبط Playwright المشروع الحالي على Chromium.
 - اختبارات E2E الحالية مجهّزة لتكون مجهولة القراءة فقط، ولا ينبغي تحويلها إلى كتابة بيانات حقيقية على حساب الإنتاج.
 
+
+## Automated quality checks
+
+Pull requests targeting `main` run [.github/workflows/quality.yml](.github/workflows/quality.yml). The workflow installs the locked dependencies, runs `npm run check`, installs Playwright Chromium, and runs `npm run test:e2e`.
+
+The browser tests use the repository Actions secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Configure them in the repository's Actions secrets before relying on E2E results. They are injected only into the ephemeral CI job and are never written to source files.
+
 ## بنية المستودع
 
 راجع [دليل بنية المشروع](docs/project-structure.md) لمعرفة مسؤولية كل مجلد ومسار تدفق التطبيق.
