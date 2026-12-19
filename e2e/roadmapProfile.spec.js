@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockStudentSession } from './helpers/mockStudentSession.js'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Course Roadmap & Academic Profile Synchronization E2E', () => {
   test.setTimeout(60000)
@@ -72,6 +72,7 @@ test.describe('Course Roadmap & Academic Profile Synchronization E2E', () => {
     await mockStudentSession(page, { major: 'Software Engineering' })
 
     await page.goto('/profile')
+    await logBrowserState(page, 'profile')
 
     // Academic progress card should be displayed
     const academicHeader = page.locator('text=السجل الأكاديمي والتقدم التخصصي')
