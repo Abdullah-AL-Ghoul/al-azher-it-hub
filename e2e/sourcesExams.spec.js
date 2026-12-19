@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockStudentSession } from './helpers/mockStudentSession.js'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Sources & Past Exams Archive Suite', () => {
   test('navigates to sources, tests tabs, exam filtering, and preview modal', async ({ page }) => {
@@ -67,6 +67,7 @@ test.describe('Sources & Past Exams Archive Suite', () => {
 
     // Visit /sources
     await page.goto('/sources')
+    await logBrowserState(page, 'sources')
 
     // 1. Verify Page Title
     await expect(page.locator('h1')).toBeVisible({ timeout: 20000 })
