@@ -8,7 +8,7 @@
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src/ --ext .js,.jsx --fix",
+    "lint": "npm run lint:check",
     "lint:check": "eslint src/ --ext .js,.jsx",
     "format": "prettier --write src/",
     "format:check": "prettier --check src/",
@@ -18,7 +18,10 @@
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
     "security-scan": "npm audit --omit=dev",
-    "security-check": "npm audit --audit-level=moderate"
+    "security-check": "npm audit --audit-level=moderate",
+    "lint:fix": "eslint src/ --ext .js,.jsx --fix",
+    "test:run": "vitest run",
+    "check": "npm run lint:check && npm run test:run && npm run build"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
