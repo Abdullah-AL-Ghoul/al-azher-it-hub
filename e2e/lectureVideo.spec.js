@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockStudentSession } from './helpers/mockStudentSession.js'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test('clicking a lecture navigates to /lecture/:id and displays full 16:9 player', async ({ page }) => {
   test.setTimeout(60000)
@@ -49,6 +49,7 @@ test('clicking a lecture navigates to /lecture/:id and displays full 16:9 player
 
   // 1. Visit Lectures list page
   await page.goto('/lectures')
+  await logBrowserState(page, 'lectures')
   await expect(page.locator('text=المحاضرة الأولى: نظم قواعد بيانات')).toBeVisible()
 
   // 2. Click the lecture card thumbnail or play button
