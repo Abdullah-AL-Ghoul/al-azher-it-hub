@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockStudentSession } from './helpers/mockStudentSession.js'
+import { mockStudentSession, logBrowserState } from './helpers/mockStudentSession.js'
 
 test.describe('Home Page Quick Academic Widget E2E Suite', () => {
   test('displays quick academic progress, saved GPA and shortcuts on Home', async ({ page }) => {
@@ -25,6 +25,7 @@ test.describe('Home Page Quick Academic Widget E2E Suite', () => {
     await mockStudentSession(page)
 
     await page.goto('/home')
+    await logBrowserState(page, 'home')
 
     // Welcome title should greet student
     const welcomeTitle = page.locator('text=مرحباً بك، عبدالله طارق!')
